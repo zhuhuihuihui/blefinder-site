@@ -1,0 +1,57 @@
+<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>蓝牙信号强度换算距离计算器（RSSI 转距离）</title>
+<meta name="description" content="免费的蓝牙信号强度（RSSI）换算距离计算器：输入 dBm 读数，看看信号是热还是冷，以及以英尺和米表示的大致距离。">
+<meta name="apple-itunes-app" content="app-id=1244008139">
+<meta name="msvalidate.01" content="891D7C443F99934530A3D456C7E8DF8F" />
+<meta property="og:type" content="website"><meta property="og:site_name" content="Scott Zhu Apps">
+<meta property="og:title" content="蓝牙信号强度换算距离计算器（RSSI 转距离）"><meta property="og:description" content="免费的蓝牙信号强度（RSSI）换算距离计算器：输入 dBm 读数，看看信号是热还是冷，以及以英尺和米表示的大致距离。">
+<meta property="og:url" content="https://www.blefinder.com/zh-hans/bluetooth-signal-strength-calculator.html"><meta property="og:image" content="https://www.blefinder.com/shot.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="蓝牙信号强度换算距离计算器（RSSI 转距离）">
+<meta name="twitter:description" content="免费的蓝牙信号强度（RSSI）换算距离计算器：输入 dBm 读数，看看信号是热还是冷，以及以英尺和米表示的大致距离。"><meta name="twitter:image" content="https://www.blefinder.com/shot.jpg">
+<!--hreflang--><link rel="canonical" href="https://www.blefinder.com/zh-hans/bluetooth-signal-strength-calculator.html"><link rel="alternate" hreflang="en" href="https://www.blefinder.com/bluetooth-signal-strength-calculator.html"><link rel="alternate" hreflang="zh-Hans" href="https://www.blefinder.com/zh-hans/bluetooth-signal-strength-calculator.html"><link rel="alternate" hreflang="x-default" href="https://www.blefinder.com/bluetooth-signal-strength-calculator.html"><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US"><!--/hreflang-->
+<link rel="stylesheet" href="../style.css"><!--sz-head--><link rel="stylesheet" href="https://scottzhu.com/assets/sz.css"><script>document.documentElement.classList.add("sz-wait");setTimeout(function(){document.documentElement.classList.remove("sz-wait")},2000)</script><!--/sz-head-->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "蓝牙信号强度（RSSI）换算距离计算器", "applicationCategory": "UtilitiesApplication", "operatingSystem": "任意（网页浏览器）", "inLanguage": "zh-Hans", "url": "https://www.blefinder.com/zh-hans/bluetooth-signal-strength-calculator.html", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Scott Zhu", "url": "https://scottzhu.com/"}, "dateModified": "2026-12-29"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "zh-Hans", "mainEntity": [{"@type": "Question", "name": "蓝牙 RSSI 多少算好？", "acceptedAnswer": {"@type": "Answer", "text": "强于 -65 dBm 的蓝牙 RSSI 算好，通常表示设备在约 1 米（3 英尺）以内。-75 dBm 左右是几米远，弱于 -90 dBm 则已在信号范围的边缘。"}}, {"@type": "Question", "name": "用蓝牙 RSSI 算距离准吗？", "acceptedAnswer": {"@type": "Answer", "text": "用蓝牙 RSSI 算出的距离只是近似值。同样的距离，读数可能相差 10 dB，这取决于墙壁、人体、设备的天线和发射功率，所以请把这个数字当作冷热参考，而不是卷尺。"}}, {"@type": "Question", "name": "什么是测量功率（1 米处的 TX 功率）？", "acceptedAnswer": {"@type": "Answer", "text": "测量功率是在正好 1 米处读到的设备 RSSI，手机和信标通常约为 -59 dBm。计算器把它作为对数距离路径损耗公式的起点。"}}]}</script>
+</head><body class="sz" data-app="blefinder"><!--sz-bar--><header class="sz-bar"><div class="sz-wrap"><a class="sz-brand" href="https://scottzhu.com/"><span class="sz-mark">SZ</span>Scott Zhu</a><nav aria-label="Site"><a class="sz-hide" href="https://scottzhu.com/apps.html">应用</a><a class="sz-hide" href="https://scottzhu.com/apps.html#tools">免费工具</a><a class="sz-cta" href="https://scottzhu.com/#hello">联系我</a></nav></div></header><!--/sz-bar--><main>
+<nav><a href="./">蓝牙工具助手</a><a href="bluetooth-signal-strength-calculator.html">信号计算器</a><a href="how-to-find-lost-bluetooth-device.html">找回丢失设备</a></nav>
+<p class="k">免费工具 · 任何浏览器都能用</p>
+<h1>蓝牙信号强度（RSSI）换算距离计算器</h1>
+<p id="in-short"><strong>简而言之：</strong>输入任意扫描 App 给出的蓝牙信号强度（RSSI，单位 dBm），看看设备大概有多近。它会显示蓝牙工具助手 App 使用的冷热档位，以及以英尺和米表示的对数距离估算。结果仅为近似值。</p>
+<div class="tool" id="calc">
+<label>信号强度（RSSI）：<output id="rv">-70</output> dBm<br><input id="rssi" type="range" min="-110" max="-30" step="1" value="-70" style="width:100%"></label>
+<p><label>1 米处的测量功率（dBm） <input id="tx" type="number" value="-59" step="1" style="width:5em"></label>
+<label>环境 <select id="env"><option value="2">空旷处</option><option value="2.7" selected>有家具的房间</option><option value="3.5">隔着墙</option></select></label></p>
+<p id="band" style="font-size:1.4em;font-weight:600"></p>
+<p id="dist"></p>
+</div>
+<script>
+(function(){
+  var r=document.getElementById('rssi'),tx=document.getElementById('tx'),env=document.getElementById('env');
+  var bands=[[-65,'热','1 米以内（约 3 英尺）'],[-75,'温','3 米以内（约 10 英尺）'],[-85,'冷','5 米以内（约 16 英尺）'],[-100,'很冷','10 米以内（约 33 英尺）']];
+  function upd(){
+    var v=+r.value; document.getElementById('rv').textContent=v;
+    var b=['几乎没有','距离超过 10 米（33 英尺）'];
+    for(var i=0;i<bands.length;i++) if(v>bands[i][0]){b=[bands[i][1],bands[i][2]];break;}
+    document.getElementById('band').textContent=b[0]+'：'+b[1];
+    var n=+env.value,p=+tx.value||-59,m=Math.pow(10,(p-v)/(10*n)),ft=m*3.28084;
+    document.getElementById('dist').textContent='对数距离估算：约 '+(ft<10?ft.toFixed(1):Math.round(ft))+' 英尺（'+(m<10?m.toFixed(1):Math.round(m))+' 米）。仅为近似值，墙壁和人体都会改变结果。';
+  }
+  [r,tx,env].forEach(function(e){e.addEventListener('input',upd);}); upd();
+})();
+</script>
+<h2>计算器的原理</h2>
+<p>档位来自蓝牙工具助手 iPhone App 中的阈值：强于 -65 dBm 为“热”，-65 到 -75 为“温”，-75 到 -85 为“冷”，-85 到 -100 为“很冷”，弱于 -100 为“几乎没有”。</p>
+<p>距离估算使用对数距离路径损耗模型：距离 = 10 ^ ((测量功率 − RSSI) / (10 × n)) 米，其中 n 在空旷处约为 2，隔墙时为 3 到 4。测量功率是 1 米处的 RSSI；-59 dBm 是常见的默认值。</p>
+<h2>为什么读数会跳</h2>
+<p>RSSI 每秒都在变化，因为信号会被墙壁反射、被你的身体阻挡。先多取几次读数求平均，或者让 App 帮你平滑，再决定往哪个方向走。分步方法请看<a href="how-to-find-lost-bluetooth-device.html">蓝牙设备丢了怎么找</a>。</p>
+<h2>常见问题</h2>
+<h3>蓝牙 RSSI 多少算好？</h3>
+<p>强于 -65 dBm 的蓝牙 RSSI 算好，通常表示设备在约 1 米（3 英尺）以内。-75 dBm 左右是几米远，弱于 -90 dBm 则已在信号范围的边缘。</p>
+<h3>用蓝牙 RSSI 算距离准吗？</h3>
+<p>用蓝牙 RSSI 算出的距离只是近似值。同样的距离，读数可能相差 10 dB，这取决于墙壁、人体、设备的天线和发射功率，所以请把这个数字当作冷热参考，而不是卷尺。</p>
+<h3>什么是测量功率（1 米处的 TX 功率）？</h3>
+<p>测量功率是在正好 1 米处读到的设备 RSSI，手机和信标通常约为 -59 dBm。计算器把它作为对数距离路径损耗公式的起点。</p>
+<div class="cta"><p><a class="btn" href="https://apps.apple.com/app/id1244008139?ct=web-blefinder-tool-zh">iPhone 完整版：蓝牙工具助手</a></p></div>
+<footer>© 2026 Scott Zhu（App Store 开发者名称：建慧 朱）· <a href="https://www.termsfeed.com/privacy-policy/fe1b7b9ca357789423ae067bcda2f5d2">隐私</a> · <a href="mailto:scott.zhu.developer@gmail.com?subject=Find%20Bluetooth">支持</a> · <a href="https://scottzhu.com/apps.html">更多 App</a><!--langs--><br><span class="langs"><a href="../bluetooth-signal-strength-calculator.html" hreflang="en" lang="en">English</a> · <span lang="zh-Hans" aria-current="page">简体中文</span></span><!--/langs--></footer>
+</main>
+<!--sz-js--><script src="https://scottzhu.com/assets/sz.js"></script><!--/sz-js--></body></html>
