@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bluetooth RSSI to Distance Calculator (Signal Strength)</title>
+<meta name="description" content="Free Bluetooth RSSI to distance calculator: enter a dBm reading to see if you&#x27;re hot or cold and an approximate distance in feet and meters.">
+<meta name="apple-itunes-app" content="app-id=1244008139">
+<meta name="msvalidate.01" content="891D7C443F99934530A3D456C7E8DF8F" />
+<meta property="og:type" content="website"><meta property="og:site_name" content="Scott Zhu Apps">
+<meta property="og:title" content="Bluetooth RSSI to Distance Calculator (Signal Strength)"><meta property="og:description" content="Free Bluetooth RSSI to distance calculator: enter a dBm reading to see if you&#x27;re hot or cold and an approximate distance in feet and meters.">
+<meta property="og:url" content="https://www.blefinder.com/bluetooth-signal-strength-calculator.html"><meta property="og:image" content="https://www.blefinder.com/shot.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Bluetooth RSSI to Distance Calculator (Signal Strength)">
+<meta name="twitter:description" content="Free Bluetooth RSSI to distance calculator: enter a dBm reading to see if you&#x27;re hot or cold and an approximate distance in feet and meters."><meta name="twitter:image" content="https://www.blefinder.com/shot.jpg">
+<link rel="canonical" href="https://www.blefinder.com/bluetooth-signal-strength-calculator.html">
+<link rel="stylesheet" href="style.css"><!--sz-head--><link rel="stylesheet" href="https://scottzhu.com/assets/sz.css"><script>document.documentElement.classList.add("sz-wait");setTimeout(function(){document.documentElement.classList.remove("sz-wait")},2000)</script><!--/sz-head-->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Bluetooth signal strength (RSSI) to distance calculator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)", "url": "https://www.blefinder.com/bluetooth-signal-strength-calculator.html", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Scott Zhu", "url": "https://scottzhu.com/"}, "dateModified": "2026-12-29"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a good Bluetooth RSSI value?", "acceptedAnswer": {"@type": "Answer", "text": "A good Bluetooth RSSI value is stronger than -65 dBm, which usually means the device is within about 1 meter (3 ft). Around -75 dBm is a few meters away, and weaker than -90 dBm is at the edge of range."}}, {"@type": "Question", "name": "How accurate is distance from Bluetooth RSSI?", "acceptedAnswer": {"@type": "Answer", "text": "Distance from Bluetooth RSSI is approximate. The same distance can read 10 dB apart depending on walls, bodies, the device's antenna and its transmit power, so use the number as hot-or-cold guidance, not a tape measure."}}, {"@type": "Question", "name": "What is measured power (TX power at 1 meter)?", "acceptedAnswer": {"@type": "Answer", "text": "Measured power is the RSSI a device reads at exactly 1 meter, often about -59 dBm for phones and beacons. The calculator uses it as the starting point of the log-distance path-loss formula."}}]}</script>
+</head><body class="sz" data-app="blefinder"><!--sz-bar--><header class="sz-bar"><div class="sz-wrap"><a class="sz-brand" href="https://scottzhu.com/"><span class="sz-mark">SZ</span>Scott Zhu</a><nav aria-label="Site"><a class="sz-hide" href="https://scottzhu.com/apps.html">Apps</a><a class="sz-hide" href="https://scottzhu.com/apps.html#tools">Free tools</a><a class="sz-cta" href="https://scottzhu.com/#hello">Say hello</a></nav></div></header><!--/sz-bar--><main>
+<nav><a href="./">Find Bluetooth</a><a href="bluetooth-signal-strength-calculator.html">Signal calculator</a><a href="how-to-find-lost-bluetooth-device.html">Find a lost device</a></nav>
+<p class="k">Free tool · works in any browser</p>
+<h1>Bluetooth RSSI to distance calculator</h1>
+<p id="in-short"><strong>In short:</strong> Enter a Bluetooth signal strength (RSSI, in dBm) from any scanner app to see how close the device probably is. It shows the hot-or-cold band used by the Find Bluetooth app and a log-distance estimate in feet and meters. Results are approximate.</p>
+<div class="tool" id="calc">
+<label>Signal strength (RSSI): <output id="rv">-70</output> dBm<br><input id="rssi" type="range" min="-110" max="-30" step="1" value="-70" style="width:100%"></label>
+<p><label>Measured power at 1 m (dBm) <input id="tx" type="number" value="-59" step="1" style="width:5em"></label>
+<label>Environment <select id="env"><option value="2">Open space</option><option value="2.7" selected>Room with furniture</option><option value="3.5">Through walls</option></select></label></p>
+<p id="band" style="font-size:1.4em;font-weight:600"></p>
+<p id="dist"></p>
+</div>
+<script>
+(function(){
+  var r=document.getElementById('rssi'),tx=document.getElementById('tx'),env=document.getElementById('env');
+  var bands=[[-65,'Hot','under 1 m (about 3 ft)'],[-75,'Warm','under 3 m (about 10 ft)'],[-85,'Cold','under 5 m (about 16 ft)'],[-100,'So cold','under 10 m (about 33 ft)']];
+  function upd(){
+    var v=+r.value; document.getElementById('rv').textContent=v;
+    var b=['Almost none','more than 10 m (33 ft) away'];
+    for(var i=0;i<bands.length;i++) if(v>bands[i][0]){b=[bands[i][1],bands[i][2]];break;}
+    document.getElementById('band').textContent=b[0]+': '+b[1];
+    var n=+env.value,p=+tx.value||-59,m=Math.pow(10,(p-v)/(10*n)),ft=m*3.28084;
+    document.getElementById('dist').textContent='Log-distance estimate: about '+(ft<10?ft.toFixed(1):Math.round(ft))+' ft ('+(m<10?m.toFixed(1):Math.round(m))+' m). Approximate; walls and bodies change it.';
+  }
+  [r,tx,env].forEach(function(e){e.addEventListener('input',upd);}); upd();
+})();
+</script>
+<h2>How the calculator works</h2>
+<p>The band comes from the thresholds in the Find Bluetooth iPhone app: stronger than -65 dBm is Hot, -65 to -75 is Warm, -75 to -85 is Cold, -85 to -100 is So cold, weaker than -100 is Almost none.</p>
+<p>The distance estimate uses the log-distance path-loss model: distance = 10 ^ ((measured power − RSSI) / (10 × n)) meters, where n is about 2 in open space and 3 to 4 through walls. Measured power is the RSSI at 1 meter; -59 dBm is a common default.</p>
+<h2>Why readings jump</h2>
+<p>RSSI changes from second to second as the signal reflects off walls and your body blocks it. Average several readings, or let an app smooth them, before you decide which way to walk. The step-by-step method is in <a href="how-to-find-lost-bluetooth-device.html">how to find a lost Bluetooth device</a>.</p>
+<h2>FAQ</h2>
+<h3>What is a good Bluetooth RSSI value?</h3>
+<p>A good Bluetooth RSSI value is stronger than -65 dBm, which usually means the device is within about 1 meter (3 ft). Around -75 dBm is a few meters away, and weaker than -90 dBm is at the edge of range.</p>
+<h3>How accurate is distance from Bluetooth RSSI?</h3>
+<p>Distance from Bluetooth RSSI is approximate. The same distance can read 10 dB apart depending on walls, bodies, the device&#x27;s antenna and its transmit power, so use the number as hot-or-cold guidance, not a tape measure.</p>
+<h3>What is measured power (TX power at 1 meter)?</h3>
+<p>Measured power is the RSSI a device reads at exactly 1 meter, often about -59 dBm for phones and beacons. The calculator uses it as the starting point of the log-distance path-loss formula.</p>
+<div class="cta"><p><a class="btn" href="https://apps.apple.com/app/id1244008139?ct=web-blefinder-tool">Full version on iPhone: Find Bluetooth</a></p></div>
+<footer>© 2026 Scott Zhu (App Store developer name: 建慧 朱) · <a href="https://www.termsfeed.com/privacy-policy/fe1b7b9ca357789423ae067bcda2f5d2">Privacy</a> · <a href="mailto:scott.zhu.developer@gmail.com?subject=Find%20Bluetooth">Support</a> · <a href="https://scottzhu.com/apps.html">More apps</a></footer>
+</main>
+<!--sz-js--><script src="https://scottzhu.com/assets/sz.js"></script><!--/sz-js--></body></html>
